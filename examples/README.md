@@ -1,5 +1,7 @@
 # 复杂建模示例：Sculta 到底能走多远
 
+![四个复杂示例](docs/examples/overview.png)
+
 这四件不是标准件，用来划清能力边界。全部通过 `sculta eval --scene` 跑通、水密。
 
 | 示例 | 展示的能力 | 实测 |
