@@ -1,0 +1,10 @@
+units("mm")
+base = cone(75, 62, 22, segs=64) | bevel(top_rim, 3, segs=3) | move(0, 0, 11)
+  | mat("matte_black", color=(0.16, 0.16, 0.17), roughness=0.55) | smooth(40)
+arm = arc_tube(center=(0, 55, 197), rx=52, rz=175, start=-90, end=45, r=7)
+  | mat("brass", color=(0.85, 0.68, 0.35), metallic=1.0, roughness=0.3) | smooth(40)
+shade = cone(88, 38, 96, segs=64) | shell(2.2) | bevel(bottom_rim, 3, segs=3) | move(36.8, 55, 368.8)
+  | mat("matte_black", color=(0.16, 0.16, 0.17), roughness=0.55) | smooth(40)
+base
+arm
+shade

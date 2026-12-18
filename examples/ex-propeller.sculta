@@ -1,0 +1,12 @@
+units("mm")
+prof = [(0, -8), (34, -14), (56, -6), (56, 6), (34, 14), (0, 8)]
+path = bezier([(0, 0, 0), (40, 0, 18), (92, 0, 34)], segs=20)
+blade_a = sweep(prof, path, scale_end=0.35, twist=80) | smooth(35)
+  | mat("carbon", color=(0.18, 0.19, 0.21), roughness=0.45)
+blade_b = blade_a | rot(0, 0, 120)
+blade_c = blade_a | rot(0, 0, 240)
+hub = cyl(16, 26, segs=48) | mat("aluminium", color=(0.72, 0.73, 0.76), metallic=0.9, roughness=0.35) | smooth(35)
+blade_a
+blade_b
+blade_c
+hub

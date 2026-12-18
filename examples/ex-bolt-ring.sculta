@@ -1,0 +1,20 @@
+units("mm")
+_holes = [(-34 * cos(a * pi / 4), -34 * sin(a * pi / 4), 0) for a in range(8)]
+flange = cyl(48, 12, segs=96)
+  | cut(cyl(20, 30))
+  | cut(cyl(4.2, 30), at=_holes)
+  | bevel(top_rim, 1.2, segs=2) | bevel(bottom_rim, 1.2, segs=2)
+  | mat("steel", color=(0.66, 0.68, 0.72), metallic=0.9, roughness=0.35) | smooth(30)
+_bolt = cyl(3.9, 30) | mat("zinc", color=(0.78,0.79,0.82), metallic=0.95, roughness=0.3)
+b1 = _bolt | move(-34, 0, 4); b2 = _bolt | move(0, -34, 4); b3 = _bolt | move(34, 0, 4)
+b4 = _bolt | move(0, 34, 4); b5 = _bolt | move(-24, -24, 4); b6 = _bolt | move(24, -24, 4)
+b7 = _bolt | move(24, 24, 4); b8 = _bolt | move(-24, 24, 4)
+flange
+b1
+b2
+b3
+b4
+b5
+b6
+b7
+b8

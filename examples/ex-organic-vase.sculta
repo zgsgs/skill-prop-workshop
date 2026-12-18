@@ -1,0 +1,5 @@
+units("mm")
+# 尝试：用嵌套列表推导生成起伏花瓶（有机曲面）
+rings = [(z * 4, [((26 + 7 * sin(z * 0.45)) * cos(a * pi / 12), (26 + 7 * sin(z * 0.45)) * sin(a * pi / 12)) for a in range(24)]) for z in range(0, 26)]
+vase = loft(rings) | smooth(50)
+vase
