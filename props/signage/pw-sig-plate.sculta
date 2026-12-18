@@ -1,0 +1,9 @@
+# pw-sig-plate | 黄铜铭牌 110x34，立体凸字
+# 用途：品牌铭牌/展台标识；演示 text3d 凸字与居中对齐
+units("mm")
+plate = box(110, 34, 5)
+  | bevel(outer_rim, 1.2, segs=2)
+  | add(text3d("SCULTA", height=12, depth=2.4) | align(x, center, 0) | align(y, center, 0) | move(0, 0, 2.5))
+  | mat("brass", color=(0.85, 0.68, 0.35), metallic=1.0, roughness=0.28)
+  | smooth(30)
+plate

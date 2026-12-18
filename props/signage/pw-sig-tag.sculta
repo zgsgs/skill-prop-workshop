@@ -1,0 +1,9 @@
+# pw-sig-tag | 吊牌 50x80x2.5，顶部挂绳孔
+# 用途：服饰/文创吊牌；演示 extrude2d 带内孔（无布尔）
+units("mm")
+tag = extrude2d([(-25, -40), (25, -40), (25, 40), (-25, 40)], 0, 2.5,
+                holes=[[(-20, 26), (-13, 26), (-13, 33), (-20, 33)]])
+  | bevel(vertical, 0.6, segs=2)
+  | mat("card", color=(0.93, 0.90, 0.84), roughness=0.85)
+  | smooth(30)
+tag

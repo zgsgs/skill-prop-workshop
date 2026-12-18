@@ -1,0 +1,10 @@
+# pw-ves-mug | 陶瓷马克杯 80x90，壁厚 2.5 抽壳 + 弧形把手
+# 用途：桌面/咖啡馆场景；演示 shell 抽壳 + arc_tube 把手
+units("mm")
+_body = cone(32, 40, 90, segs=64) | move(0, 0, 45) | shell(2.5, open_top=true)
+_handle = arc_tube(center=(37, 0, 52), rx=14, rz=22, start=-90, end=90, r=3.5)
+mug = _body
+  | add(_handle)
+  | mat("ceramic", color=(0.96, 0.94, 0.9), roughness=0.3)
+  | smooth(45)
+mug

@@ -1,0 +1,8 @@
+# pw-mec-gear | 26 齿齿轮 m=2，中心孔 8 + 键槽缺口，上下倒角
+# 用途：机械装置/钟表类道具；演示 gear 图元与多层倒角
+units("mm")
+gear_part = gear(26, m=2, h=10, bore=8)
+  | cut(cyl(2.6, 30), at=[(0, 22, 0)])
+  | mat("steel", color=(0.7, 0.72, 0.76), metallic=0.9, roughness=0.35)
+  | smooth(30)
+gear_part

@@ -1,0 +1,16 @@
+# pw-pac-giftbox | 天地盖礼盒 84x64x46，壁厚 2
+# 用途：文创产品包装、开箱镜头；演示两件套盒身 + 盒盖
+units("mm")
+box_body = box(80, 60, 34)
+  | shell(2, open_top=true)
+  | bevel(vertical, 1.5, segs=2)
+  | move(0, 0, 17)
+  | mat("kraft", color=(0.72, 0.58, 0.42), roughness=0.75)
+box_lid = box(84, 64, 12)
+  | shell(1.8, open_top=true)
+  | bevel(vertical, 1.5, segs=2)
+  | rot(180, 0, 0)
+  | move(0, 0, 40)
+  | mat("kraft", color=(0.72, 0.58, 0.42), roughness=0.75)
+box_body
+box_lid

@@ -1,0 +1,13 @@
+# pw-mec-bracket | L 型支架 70x55x45，竖边倒角 + 双向安装孔
+# 用途：灯架/相机笼/展架的结构件；演示 extrude2d + 语义选边倒角
+units("mm")
+_profile = [(0, 0), (70, 0), (70, 10), (10, 10), (10, 55), (0, 55)]
+_hole_y = cyl(4, 30) | rot(90, 0, 0)
+_hole_x = cyl(4.5, 30) | rot(0, 90, 0)
+bracket = extrude2d(_profile, 0, 45)
+  | bevel(vertical, 1.6, segs=3)
+  | cut(_hole_y, at=(35, 5, 22.5))
+  | cut(_hole_x, at=(5, 32, 22.5))
+  | mat("anodized_alu", color=(0.62, 0.64, 0.68), metallic=0.85, roughness=0.35)
+  | smooth(35)
+bracket

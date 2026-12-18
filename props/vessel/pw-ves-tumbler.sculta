@@ -1,0 +1,10 @@
+# pw-ves-tumbler | 直筒玻璃杯 60x110，壁厚 2.5
+# 用途：饮品/生活方式镜头；演示参数化圆截面 loft + 抽壳
+units("mm")
+_c1 = [(26 * cos(a * pi / 12), 26 * sin(a * pi / 12)) for a in range(24)]
+_c2 = [(30 * cos(a * pi / 12), 30 * sin(a * pi / 12)) for a in range(24)]
+tumbler = loft([(0, _c1), (110, _c2)])
+  | shell(2.5, open_top=true)
+  | mat("frosted_glass", color=(0.86, 0.92, 0.94), roughness=0.12)
+  | smooth(40)
+tumbler

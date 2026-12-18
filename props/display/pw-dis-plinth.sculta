@@ -1,0 +1,12 @@
+# pw-dis-plinth | 展台 200x200x130，方形收分柱 + 倒角底座
+# 用途：产品陈列/文创展位；演示 loft 方形截面收分 + 多件合并
+units("mm")
+_s1 = [(-85, -85), (85, -85), (85, 85), (-85, 85)]
+_s2 = [(-70, -70), (70, -70), (70, 70), (-70, 70)]
+_base = box(200, 200, 18) | bevel(vertical, 2.5, segs=3) | move(0, 0, 9)
+_taper = loft([(14, _s1), (130, _s2)]) | bevel(top_rim, 1.0, segs=2)
+plinth = _base
+  | add(_taper)
+  | mat("painted_white", color=(0.93, 0.92, 0.9), roughness=0.55)
+  | smooth(30)
+plinth

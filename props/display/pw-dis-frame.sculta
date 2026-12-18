@@ -1,0 +1,12 @@
+# pw-dis-frame | 画框 120x90 外框 + 背板
+# 用途：墙面/展陈的画作、海报装框；演示路径挖孔（无需布尔）
+units("mm")
+frame = box(120, 90, 6)
+  | cut(box(100, 70, 12))
+  | bevel(outer_rim, 1.0, segs=2)
+  | mat("walnut", color=(0.36, 0.24, 0.16), roughness=0.45)
+  | smooth(35)
+back_panel = box(99, 69, 2.4) | move(0, 0, -1.4)
+  | mat("paper", color=(0.95, 0.94, 0.9), roughness=0.9)
+frame
+back_panel
