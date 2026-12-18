@@ -1,0 +1,13 @@
+# ex-import-rework | 外部软件出的有机粗胚（GLB）导入后做工程改造
+# 演示：load() 导入 → 布尔开口/开槽 → 叠加新零件 → 出图
+# 前置：需在 examples/assets/ 下存在 proto-vase.glb（本仓已带）
+units("mm")
+body = load("assets/proto-vase.glb")
+  | cut(cyl(9, 40), at=(0, 0, 78))
+  | cut(box(40, 40, 20), at=(0, 0, 100))
+  | mat("ceramic", color=(0.93, 0.9, 0.86), roughness=0.35)
+  | smooth(50)
+ring = pipe(34, 31, 12) | bevel(top_rim, 0.8, segs=2) | move(0, 0, 6)
+  | mat("brass", color=(0.85, 0.68, 0.35), metallic=1.0, roughness=0.3)
+body
+ring
