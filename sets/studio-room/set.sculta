@@ -1,0 +1,95 @@
+units("mm")
+# ============================================================
+# 场景：文创工作室（6.0 x 4.5 x 3.0 m）
+# 用途：分镜场景一致性底座——固定家具/门窗/比例，多机位出参考板
+# ============================================================
+
+# ---------- 房间壳 ----------
+wall_back = box(6000, 100, 3000) | move(0, 2250, 1500)
+  | cut(box(1700, 200, 1350) | move(-1150, 2250, 1725))
+  | mat("plaster", color=(0.87, 0.85, 0.81), roughness=0.9) | group("room/walls")
+wall_left = box(100, 4500, 3000) | move(-3000, 0, 1500)
+  | mat("plaster", color=(0.87, 0.85, 0.81), roughness=0.9) | group("room/walls")
+wall_right = box(100, 4500, 3000) | move(3000, 0, 1500)
+  | mat("plaster", color=(0.87, 0.85, 0.81), roughness=0.9) | group("room/walls")
+floor_slab = box(6000, 4500, 120) | move(0, 0, -60)
+  | mat("concrete", color=(0.5, 0.48, 0.46), roughness=0.92) | group("room")
+
+# ---------- 窗框（贴在后墙开口上） ----------
+_window_frame = box(1780, 60, 1430)
+wall_back = wall_back | add(_window_frame | move(-1150, 2280, 1725) | cut(box(1600, 200, 1250) | move(-1150, 2280, 1725)))
+
+# ---------- 地面地毯 ----------
+rug = box(3000, 2200, 18) | move(-400, 0, 9) | bevel(vertical, 6, segs=2)
+  | mat("wool", color=(0.32, 0.31, 0.33), roughness=0.95) | group("room")
+
+# ---------- 工作台 ----------
+_desk_top = box(2000, 900, 60) | bevel(all, 8, segs=2) | move(-80, 1500, 790)
+_desk_leg = box(80, 80, 760)
+desk = _desk_top
+  | add(_desk_leg | move(-980, 1120, 380)) | add(_desk_leg | move(820, 1120, 380))
+  | add(_desk_leg | move(-980, 1880, 380)) | add(_desk_leg | move(820, 1880, 380))
+  | mat("oak", color=(0.6, 0.45, 0.3), roughness=0.55) | smooth(35) | group("furniture/desk")
+
+# ---------- 置物架 ----------
+_board = box(1700, 420, 35)
+_shelf_side = box(35, 420, 1500)
+shelf = _board | move(-2000, 900, 420)
+  | add(_board | move(-2000, 900, 900)) | add(_board | move(-2000, 900, 1380))
+  | add(_shelf_side | move(-2850, 900, 750)) | add(_shelf_side | move(-1150, 900, 750))
+  | mat("pine", color=(0.7, 0.58, 0.43), roughness=0.6) | smooth(35) | group("furniture/shelf")
+
+# ---------- 架上器物（实例化） ----------
+_jar = cyl(95, 180, segs=32) | bevel(top_rim, 8, segs=2)
+inst(_jar, at=[(-2500, 900, 520), (-1950, 900, 520), (-1450, 900, 520), (-2500, 900, 1000)],
+     group="furniture/shelf", name="jar")
+
+# ---------- 凳 ----------
+stool = cyl(190, 45) | move(-620, 380, 430) | bevel(top_rim, 5, segs=2)
+  | add(cone(70, 92, 410) | move(-620, 380, 205))
+  | mat("walnut", color=(0.33, 0.22, 0.15), roughness=0.5) | smooth(35) | group("furniture")
+
+# ---------- 展台 ----------
+_sq1 = [(-400, -400), (400, -400), (400, 400), (-400, 400)]
+_sq2 = [(-330, -330), (330, -330), (330, 330), (-330, 330)]
+plinth = box(900, 900, 60) | move(1800, 1250, 30) | bevel(vertical, 8, segs=3)
+  | add(loft([(55, _sq1), (600, _sq2)]) | move(1800, 1250, 0))
+  | mat("painted_white", color=(0.92, 0.91, 0.88), roughness=0.6) | smooth(30) | group("furniture")
+
+# ---------- 展台上的展品 ----------
+_vase = loft([(0, [(-130, -130), (130, -130), (130, 130), (-130, 130)]),
+              (120, [(-170, -170), (170, -170), (170, 170), (-170, 170)]),
+              (280, [(-90, -90), (90, -90), (90, 90), (-90, 90)])]) | smooth(30)
+exhibit = _vase | move(1800, 1250, 600)
+  | mat("ceramic", color=(0.95, 0.93, 0.88), roughness=0.35) | group("props")
+
+# ---------- 纸箱堆 ----------
+_crate = box(430, 390, 330) | bevel(vertical, 6, segs=2)
+  | mat("kraft", color=(0.71, 0.57, 0.41), roughness=0.82)
+inst(_crate, at=[(2350, -1750, 165), (2350, -1280, 165), (2350, -1750, 495)],
+     rot=[(0, 0, 6), (0, 0, -4), (0, 0, 12)], group="props", name="crate")
+
+# ---------- 台灯 ----------
+lamp = cone(90, 76, 20, segs=48) | bevel(top_rim, 4, segs=2) | move(-780, 1830, 830)
+  | add(arc_tube(center=(-780, 1830, 1044), rx=46, rz=214, start=-90, end=35, r=8))
+  | add(cone(100, 46, 110, segs=48) | shell(2) | move(-742, 1830, 1199))
+  | mat("matte_black", color=(0.14, 0.14, 0.15), roughness=0.55) | smooth(40) | group("props")
+
+# ---------- 右墙挂画 ----------
+_art = box(900, 40, 640) | bevel(vertical, 6, segs=2) | move(2940, 300, 1700)
+art = _art | cut(box(820, 60, 560) | move(2940, 300, 1700))
+  | add(box(820, 20, 560) | move(2955, 300, 1700))
+  | mat("walnut", color=(0.33, 0.22, 0.15), roughness=0.5) | group("props")
+
+wall_back
+wall_left
+wall_right
+floor_slab
+rug
+desk
+shelf
+stool
+plinth
+exhibit
+lamp
+art

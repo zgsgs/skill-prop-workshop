@@ -57,6 +57,15 @@ out/
 └── CONTACT-SHEET.png        # 总览图
 ```
 
+## 场景白模（sets/）
+
+`sets/studio-room/` 是一个 6×4.5×3 m 的室内场景，带六个机位与一键出图脚本——
+用来给分镜锁空间一致性：改一处家具位置，六个机位的参考板同时跟着变。
+
+```bash
+cd sets/studio-room && ./render-shots.sh
+```
+
 ## 目录
 
 ```
@@ -66,6 +75,7 @@ props/            参数化真源（唯一入库的建模资产）
   display/        展陈    plinth frame
   packaging/      包装    giftbox tube
   signage/        标识    plate tag
+sets/             场景白模（studio-room：室内场景 + 机位表）
 tools/            record.py index_md.py contact_sheet.py
 integrations/     MCP 配置片段（Cursor / Claude Desktop / Toonflow）
 RULES.md          命名、布局、门禁、归档规则
